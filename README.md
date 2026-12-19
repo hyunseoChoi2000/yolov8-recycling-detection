@@ -94,6 +94,7 @@ Python · PyTorch · Ultralytics YOLOv8 · OpenCV · Pandas · Matplotlib
 
 - 팀원 각자 재활용품 이미지를 수집 → 하나의 데이터셋으로 통합
 - 본인: 이미지 **약 300장 수집**, 통합 데이터셋으로 YOLOv8s **학습 직접 수행**
+- 본인: 학습 로그 분석을 통한 **라벨 오류 검수 및 품질 개선 기록 작성** ([docs/](docs/))
 
 ## 배운 점
 
