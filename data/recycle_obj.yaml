@@ -1,0 +1,10 @@
+# 재활용품 데이터셋 설정 (obj)
+path: ../datasets/datasets_obj  # 데이터셋 루트 (Release에서 받아 압축 해제)
+train: train/images
+val: val/images
+test: test/images
+
+names:
+  0: can
+  1: bottle
+  2: cup
