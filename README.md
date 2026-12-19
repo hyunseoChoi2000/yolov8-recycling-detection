@@ -11,7 +11,7 @@
 | 모델 | YOLOv8s (COCO 사전학습 → 3개 클래스로 전이학습), YOLOv8s-seg (분할) |
 | 데이터 | 직접 수집·라벨링한 이미지 — 탐지용 1,220장 / 분할용 810장 |
 | 환경 | Python 3.10, PyTorch, Ultralytics, Apple M1 (CPU) |
-| 품질 관리 | 좌표 오류 라벨 39건 발견 → 수정·삭제 |
+| 품질 관리 | 좌표 오류 라벨 39건 수정·삭제, 클래스 표기 오류 150건 수정, 이미지 속 인물 비식별화 |
 
 ### 데이터셋 분할
 
@@ -60,12 +60,26 @@ results/     # 학습 지표, 라벨 분포, 학습 배치 이미지
 docs/        # 데이터셋 검수 및 라벨 품질 개선 기록
 ```
 
+## 데이터셋 다운로드
+
+[Releases → dataset-v1](https://github.com/hyunseoChoi2000/yolov8-recycling-detection/releases/tag/dataset-v1)에서 받을 수 있습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `datasets_obj.zip` (1.7GB) | 객체 탐지용 1,220장 + YOLO 라벨 |
+| `datasets_seg.zip` (1.0GB) | 인스턴스 분할용 810장 + 폴리곤 라벨 |
+
+공개 전에 다음과 같이 정리했습니다.
+- **개인정보 보호**: Apple Vision 사람 분할·얼굴 인식으로 이미지 속 사람을 찾아 회색으로 가렸습니다 (라벨 박스 안 물체는 유지). 처리 후 전체 재검사에서 얼굴 0건.
+- **파일명 정리**: `클래스_번호` 형식(예: `bottle_0001.jpg`)으로 통일하고, 이미지·라벨 짝을 유지했습니다.
+- **라벨 오류 수정**: 분할 데이터 중 150개 라벨에 클래스가 숫자 대신 이름(`aluminium_can` 등)으로 적혀 학습에서 제외되던 문제를 발견해 번호(0/1/2)로 바로잡았고, Windows 줄바꿈(`\r\n`)도 정리했습니다.
+
 ## 실행 방법
 
 ```bash
 pip install -r requirements.txt
 
-# 데이터셋을 datasets/ 폴더에 둔 뒤
+# Release에서 받은 zip을 datasets/ 폴더에 풀어 둔 뒤
 python train/train_detect.py   # 탐지 모델 학습
 python train/detect.py         # 테스트 이미지 탐지 (weights/best.pt 사용)
 ```

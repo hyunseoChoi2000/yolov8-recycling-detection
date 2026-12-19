@@ -1,5 +1,5 @@
 # 재활용품 데이터셋 설정 (obj)
-path: ../datasets/datasets_obj  # 데이터셋 루트 (Release에서 받아 압축 해제)
+path: /path/to/datasets/datasets_obj  # 압축 해제한 폴더의 절대 경로로 바꿔 주세요
 train: train/images
 val: val/images
 test: test/images
